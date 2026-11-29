@@ -80,7 +80,7 @@ export default function JobseekerPortal({
             placeholder="Search by job title or skill (e.g., TypeScript, React, AWS)..."
             value={searchQuery}
             onChange={(e) => setSearchQuery(e.target.value)}
-            className="w-full pl-11 pr-4 py-2.5 bg-slate-50 border border-slate-200 rounded-xl text-sm focus:outline-none focus:ring-2 focus:ring-indigo-500"
+            className="w-full pl-11 pr-4 py-2.5 bg-white text-black placeholder:text-slate-400 border border-slate-200 rounded-xl text-sm focus:outline-none focus:ring-2 focus:ring-indigo-500"
           />
         </div>
       </div>
@@ -163,7 +163,7 @@ export default function JobseekerPortal({
                   required
                   value={resumeText}
                   onChange={(e) => setResumeText(e.target.value)}
-                  className="w-full p-3 text-sm border border-slate-200 rounded-xl focus:outline-none focus:ring-2 focus:ring-indigo-500"
+                  className="w-full p-3 text-sm text-black bg-white placeholder:text-slate-400 border border-slate-200 rounded-xl focus:outline-none focus:ring-2 focus:ring-indigo-500"
                 />
               </div>
 

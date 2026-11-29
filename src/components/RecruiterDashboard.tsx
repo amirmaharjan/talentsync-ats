@@ -103,7 +103,7 @@ export default function RecruiterDashboard({
                 placeholder="e.g., Full Stack TypeScript Engineer"
                 value={title}
                 onChange={(e) => setTitle(e.target.value)}
-                className="w-full px-3 py-2 text-sm border border-slate-200 rounded-lg"
+                className="w-full px-3 py-2 text-sm text-black bg-white placeholder:text-slate-400 border border-slate-200 rounded-lg focus:outline-none focus:ring-2 focus:ring-indigo-500"
               />
             </div>
             <div>
@@ -111,7 +111,7 @@ export default function RecruiterDashboard({
               <input
                 value={salaryRange}
                 onChange={(e) => setSalaryRange(e.target.value)}
-                className="w-full px-3 py-2 text-sm border border-slate-200 rounded-lg"
+                className="w-full px-3 py-2 text-sm text-black bg-white placeholder:text-slate-400 border border-slate-200 rounded-lg focus:outline-none focus:ring-2 focus:ring-indigo-500"
               />
             </div>
           </div>
@@ -122,7 +122,7 @@ export default function RecruiterDashboard({
             <input
               value={skillsInput}
               onChange={(e) => setSkillsInput(e.target.value)}
-              className="w-full px-3 py-2 text-sm border border-slate-200 rounded-lg"
+              className="w-full px-3 py-2 text-sm text-black bg-white placeholder:text-slate-400 border border-slate-200 rounded-lg focus:outline-none focus:ring-2 focus:ring-indigo-500"
             />
           </div>
           <div>
@@ -133,7 +133,7 @@ export default function RecruiterDashboard({
               placeholder="Describe responsibilities, tech stack, and architectural ownership..."
               value={description}
               onChange={(e) => setDescription(e.target.value)}
-              className="w-full px-3 py-2 text-sm border border-slate-200 rounded-lg"
+              className="w-full px-3 py-2 text-sm text-black bg-white placeholder:text-slate-400 border border-slate-200 rounded-lg focus:outline-none focus:ring-2 focus:ring-indigo-500"
             />
           </div>
           <div className="flex justify-end gap-2">
@@ -228,7 +228,8 @@ export default function RecruiterDashboard({
                     onChange={(e) =>
                       handleStatusChange(app._id, e.target.value as ApplicationStatus)
                     }
-                    className="text-xs font-semibold px-3 py-2 rounded-lg border border-slate-200 bg-white text-slate-800 focus:outline-none focus:ring-2 focus:ring-indigo-500"
+                    className="w-full px-3 py-2 text-sm text-black bg-white placeholder:text-slate-400 border border-slate-200 rounded-lg focus:outline-none focus:ring-2 focus:ring-indigo-500"
+                    
                   >
                     {STAGES.map((stage) => (
                       <option key={stage} value={stage}>
