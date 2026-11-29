@@ -1,4 +1,5 @@
 import { NextResponse } from 'next/server';
+import { cookies } from 'next/headers';
 import { connectDB } from '@/lib/mongodb';
 import Tenant from '@/models/Tenant';
 import User, { UserRole } from '@/models/User';
@@ -7,10 +8,23 @@ import { createSession } from '@/lib/auth';
 
 export async function POST(req: Request) {
   try {
-    await connectDB();
-    const { role } = (await req.json()) as { role: UserRole };
+    const { username, password, role } = (await req.json()) as {
+      username?: string;
+      password?: string;
+      role: UserRole;
+    };
 
-    // 1. Seed initial Multi-Tenant data if database is empty
+    // 1. Validate Demo Credentials
+    if (username?.trim().toLowerCase() !== 'admin' || password !== '1234') {
+      return NextResponse.json(
+        { error: 'Invalid credentials. Please use username "admin" and password "1234".' },
+        { status: 401 }
+      );
+    }
+
+    await connectDB();
+
+    // 2. Seed initial Multi-Tenant data if database is empty
     let acme = await Tenant.findOne({ slug: 'acme-ai' });
     if (!acme) {
       acme = await Tenant.create({ name: 'Acme AI Labs', slug: 'acme-ai', plan: 'ENTERPRISE' });
@@ -48,7 +62,8 @@ export async function POST(req: Request) {
       await Job.create([
         {
           title: 'Senior Full Stack Engineer (Node.js / React)',
-          description: 'Build multi-tenant SaaS recruitment tools with Next.js, TypeScript, MongoDB, and AI matching pipelines.',
+          description:
+            'Build multi-tenant SaaS recruitment tools with Next.js, TypeScript, MongoDB, and AI matching pipelines.',
           location: 'Remote',
           salaryRange: '$130k - $160k',
           requiredSkills: ['TypeScript', 'React', 'Node.js', 'MongoDB', 'Next.js'],
@@ -57,7 +72,8 @@ export async function POST(req: Request) {
         },
         {
           title: 'Backend Cloud Architect (AWS & Serverless)',
-          description: 'Design event-driven microservices and high-throughput APIs for enterprise clients.',
+          description:
+            'Design event-driven microservices and high-throughput APIs for enterprise clients.',
           location: 'Hybrid',
           salaryRange: '$145k - $175k',
           requiredSkills: ['Node.js', 'AWS', 'Microservices', 'MongoDB'],
@@ -67,15 +83,15 @@ export async function POST(req: Request) {
       ]);
     }
 
-    // 2. Find the requested demo user
+    // 3. Find the requested demo user persona
     const targetRole = role || 'RECRUITER';
     const user = await User.findOne({ role: targetRole });
 
     if (!user) {
-      return NextResponse.json({ error: 'Demo user not found' }, { status: 404 });
+      return NextResponse.json({ error: 'Selected role persona not found' }, { status: 404 });
     }
 
-    // 3. Create HTTP-Only JWT Session
+    // 4. Create HTTP-Only JWT Session
     await createSession({
       userId: user._id.toString(),
       name: user.name,
@@ -88,4 +104,10 @@ export async function POST(req: Request) {
   } catch (error: any) {
     return NextResponse.json({ error: error.message }, { status: 500 });
   }
+}
+
+export async function DELETE() {
+  const cookieStore = await cookies();
+  cookieStore.delete('talentsync_session');
+  return NextResponse.json({ success: true });
 }
